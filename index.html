@@ -16,8 +16,14 @@
 
     function 猜() {
       let 猜测 = Number(document.getElementById("猜测").value);
-      猜测次数 = 猜测次数 + 1;
       let 结果 = document.getElementById("结果");
+
+      if (Number.isNaN(猜测)) {
+        结果.textContent = "请输入数字";
+        return;
+      }
+
+      猜测次数 = 猜测次数 + 1;
 
       if (猜测 > 秘密数字) {
         结果.textContent = "猜大了";
