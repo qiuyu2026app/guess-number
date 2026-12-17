@@ -7,7 +7,28 @@
 <body>
   <h1>猜数字</h1>
   <input id="猜测">
-  <button id="按钮">猜</button>
+  <button id="按钮" onclick="猜()">猜</button>
   <p id="结果"></p >
+
+  <script>
+    let 秘密数字 = Math.floor(Math.random() * 100) + 1;
+    let 猜测次数 = 0;
+
+    function 猜() {
+      let 猜测 = Number(document.getElementById("猜测").value);
+      猜测次数 = 猜测次数 + 1;
+      let 结果 = document.getElementById("结果");
+
+      if (猜测 > 秘密数字) {
+        结果.textContent = "猜大了";
+      } else if (猜测 < 秘密数字) {
+        结果.textContent = "猜小了";
+      } else {
+        结果.textContent = "猜中了！一共猜了 " + 猜测次数 + " 次";
+        秘密数字 = Math.floor(Math.random() * 100) + 1;
+        猜测次数 = 0;
+      }
+    }
+  </script>
 </body>
 </html>
